@@ -1,0 +1,138 @@
+// ===============================
+// Grundadress för API:et
+// ===============================
+const API_BASE = "/api/auth";
+
+// ===============================
+// Uppdaterar sidan beroende på om användaren är inloggad
+// ===============================
+function updateUIFromAuth() {
+const adminBtn = document.getElementById("admin-btn");
+const rolesJson = localStorage.getItem("roles");
+
+// Om användaren inte har några roller sparade
+if (!rolesJson) {
+adminBtn.style.display = "none";
+return;
+}
+
+try {
+const roles = JSON.parse(rolesJson);
+
+// Kollar om användaren är admin
+if (Array.isArray(roles) && roles.includes("ROLE_ADMIN")) {
+adminBtn.style.display = "inline-block";
+} else {
+adminBtn.style.display = "none";
+}
+} catch (e) {
+console.error("Kunde inte läsa roller från localStorage", e);
+adminBtn.style.display = "none";
+}
+}
+
+// ===============================
+// Registrera konto
+// ===============================
+document.getElementById("register-btn").addEventListener("click", async () => {
+const username = document.getElementById("reg-username").value.trim();
+const email    = document.getElementById("reg-email").value.trim();
+const password = document.getElementById("reg-password").value;
+
+// Kollar att alla fält är ifyllda
+if (!username || !email || !password) {
+alert("Fyll i alla fält.");
+return;
+}
+
+try {
+const res = await fetch(`${API_BASE}/register`, {
+method: "POST",
+headers: { "Content-Type": "application/json" },
+body: JSON.stringify({ username, email, password })
+});
+
+if (!res.ok) {
+const text = await res.text();
+alert("Registreringen misslyckades: " + text);
+return;
+}
+
+alert("Du är nu registrerad!");
+document.getElementById("reg-password").value = "";
+
+} catch (err) {
+console.error(err);
+alert("Ett fel uppstod vid registrering.");
+}
+});
+
+// ===============================
+// Logga in
+// ===============================
+document.getElementById("login-btn").addEventListener("click", async () => {
+const username = document.getElementById("login-username").value.trim();
+const password = document.getElementById("login-password").value;
+
+// Kollar om fält är tomma
+if (!username || !password) {
+alert("Fyll i användarnamn och lösenord.");
+return;
+}
+
+try {
+const res = await fetch(`${API_BASE}/login`, {
+method: "POST",
+headers: { "Content-Type": "application/json" },
+body: JSON.stringify({ username, password })
+});
+
+if (!res.ok) {
+const text = await res.text();
+alert("Inloggning misslyckades: " + text);
+return;
+}
+
+const data = await res.json();
+
+// Sparar token och roller
+localStorage.setItem("token", data.token);
+localStorage.setItem("roles", JSON.stringify(data.roles || []));
+
+updateUIFromAuth();
+
+alert("Du är nu inloggad!");
+
+// Här kan man skicka vidare användaren
+// window.location.href = "/user.html";
+
+} catch (err) {
+console.error(err);
+alert("Ett fel uppstod vid inloggning.");
+}
+});
+
+// ===============================
+// Logga ut
+// ===============================
+document.getElementById("logout-btn").addEventListener("click", () => {
+localStorage.removeItem("token");
+localStorage.removeItem("roles");
+document.getElementById("login-password").value = "";
+updateUIFromAuth();
+alert("Du är utloggad.");
+});
+
+// ===============================
+// Knapp för adminsidan
+// ===============================
+document.getElementById("admin-btn").addEventListener("click", () => {
+window.location.href = "/admin.html";
+});
+
+// ===============================
+// Körs när sidan laddas
+// ===============================
+window.addEventListener("DOMContentLoaded", () => {
+updateUIFromAuth();
+});

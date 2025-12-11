@@ -1,0 +1,94 @@
+/* Layout */
+body {
+    background: #f5f5f5;
+    margin: 2rem;
+    font-family: system-ui, sans-serif;
+    color: #111827;
+}
+
+h1 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+/* Sektioner */
+.card {
+    background: #ffffff;
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    margin-bottom: 1.5rem;
+}
+
+h2 {
+    margin-bottom: 0.75rem;
+}
+
+/* Inputs */
+input {
+    display: block;
+    width: 100%;
+    max-width: 300px;
+    margin-bottom: 0.6rem;
+    padding: 0.45rem 0.6rem;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+/* Buttons */
+button {
+    padding: 0.45rem 0.75rem;
+    border-radius: 4px;
+    border: 1px solid #d1d5db;
+    background: #ffffff;
+    cursor: pointer;
+    font-size: 0.9rem;
+    margin-right: 0.25rem;
+    transition: background-color 0.1s ease;
+}
+
+button:hover {
+    background: #f3f4f6;
+}
+
+button.secondary {
+    background: #e5e7eb;
+}
+
+button.danger {
+    background: #dc2626;
+    border-color: #b91c1c;
+    color: white;
+}
+
+button.admin-btn {
+    background: #2563eb;
+    border-color: #1d4ed8;
+    color: white;
+    margin-top: 0.5rem;
+}
+
+/* Todo-lista */
+#todos {
+    list-style: none;
+    padding: 0;
+}
+
+.todo-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: #f9fafb;
+    padding: 0.5rem 0.75rem;
+    border-radius: 6px;
+    margin-bottom: 0.5rem;
+}
+
+.todo-item span {
+    flex-grow: 1;
+}
+
+.todo-item button {
+    margin-left: auto;
+}

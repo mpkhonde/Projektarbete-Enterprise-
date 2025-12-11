@@ -1,0 +1,44 @@
+<!-- --------------------------------------------------------
+     Admin Panel
+     Enkel sida för att hantera användare (endast admin)
+--------------------------------------------------------- -->
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Panel</title>
+
+    <!-- Länkar till CSS för admin-sidan -->
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+
+<body>
+
+<h1>Admin Panel</h1>
+
+<p>
+    <a href="/index.html">User-sida</a>
+    <button id="logout-btn">Logga ut</button>
+    <button id="reload-btn">Ladda användare</button>
+</p>
+
+<!-- Tabell där användarna visas -->
+<table>
+    <thead>
+    <tr>
+        <th>#</th>
+        <th>Användarnamn</th>
+        <th>Email</th>
+        <th>Roller</th>
+        <th>Aktiverad</th>
+        <th>Åtgärder</th>
+    </tr>
+    </thead>
+    <tbody id="user-table"></tbody>
+</table>
+
+<!-- Länka till din nya JS-klass -->
+<script src="/js/admin.js"></script>
+
+</body>
+</html>

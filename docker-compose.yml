@@ -1,0 +1,88 @@
+# --------------------------------------------------------
+# docker-compose för:
+# - PostgreSQL databas
+# - RabbitMQ (med webb-gränssnitt)
+# - Huvudapplikationen
+# - Microservice B
+# --------------------------------------------------------
+version: "3.8"
+
+services:
+
+  # ------------------------------------------------------
+  # PostgreSQL databas
+  # ------------------------------------------------------
+  db:
+    image: postgres:16
+    container_name: enterprise-db
+    environment:
+      POSTGRES_DB: enterprise_projektarbete
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+
+  # ------------------------------------------------------
+  # RabbitMQ (AMQP + management UI)
+  # ------------------------------------------------------
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: enterprise-rabbit
+    ports:
+      - "5672:5672"      # AMQP (för Spring)
+      - "15672:15672"    # web UI -> http://localhost:15672
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    restart: unless-stopped
+
+  # ------------------------------------------------------
+  # Huvudapplikationen (Spring Boot)
+  # ------------------------------------------------------
+  app:
+    build: .
+    container_name: enterprise-app
+    depends_on:
+      - db
+      - rabbitmq
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/enterprise_projektarbete
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: postgres
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+
+      SECURITY_JWT_SECRET: det_har_ar_min_superhemliga_jwt_nyckel_som_ar_over_32_tecken_lang_123456
+      SECURITY_JWT_EXPIRATION_SECONDS: 3600
+
+      SPRING_RABBITMQ_HOST: rabbitmq
+      SPRING_RABBITMQ_PORT: 5672
+      SPRING_RABBITMQ_USERNAME: guest
+      SPRING_RABBITMQ_PASSWORD: guest
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+
+  # ------------------------------------------------------
+  # Microservice B – lyssnar på RabbitMQ
+  # ------------------------------------------------------
+  microservice-b:
+    build:
+      context: ../microserviceB
+      dockerfile: Dockerfile
+    container_name: microservice-b
+    depends_on:
+      - rabbitmq
+    environment:
+      SPRING_RABBITMQ_HOST: rabbitmq
+      SPRING_RABBITMQ_PORT: 5672
+      SPRING_RABBITMQ_USERNAME: guest
+      SPRING_RABBITMQ_PASSWORD: guest
+    restart: unless-stopped
+
+# --------------------------------------------------------
+# Volymer (persistent datalagring)
+# --------------------------------------------------------
+volumes:
+  db-data:

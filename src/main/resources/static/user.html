@@ -1,0 +1,70 @@
+<!-- --------------------------------------------------------
+     Min sida
+     Visar profil, todos och enkla kontoinställningar
+--------------------------------------------------------- -->
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <title>Min sida</title>
+    <link rel="stylesheet" href="/css/index.css">
+</head>
+
+<body>
+
+<h1>Min sida</h1>
+
+<!-- ==================== INLOGGAD ANVÄNDARE ==================== -->
+<section class="card">
+    <h2>Inloggad användare</h2>
+
+    <p><strong>Användarnamn:</strong> <span id="token-username">-</span></p>
+
+    <button id="logout-btn" class="secondary">Logga ut</button>
+
+    <button id="admin-button" class="admin-btn" style="display:none;">
+        Adminpanel
+    </button>
+</section>
+
+<!-- ==================== PROFIL ==================== -->
+<section class="card">
+    <h2>Mitt konto</h2>
+
+    <div id="profile-view">
+        <p><strong>ID:</strong> <span id="profile-id">-</span></p>
+        <p><strong>Användarnamn:</strong> <span id="profile-username">-</span></p>
+        <p><strong>E-post:</strong> <span id="profile-email">-</span></p>
+        <p><strong>Roller:</strong> <span id="profile-roles">-</span></p>
+    </div>
+
+    <hr>
+
+    <h3>Uppdatera e-post</h3>
+    <input id="profile-email-input" placeholder="Ny e-post">
+    <button id="update-email-btn">Spara e-post</button>
+
+    <hr>
+
+    <h3>Byt lösenord</h3>
+    <input id="current-password" type="password" placeholder="Nuvarande lösenord">
+    <input id="new-password" type="password" placeholder="Nytt lösenord">
+    <button id="change-password-btn">Byt lösenord</button>
+</section>
+
+<!-- ==================== TODOS ==================== -->
+<section class="card">
+    <h2>Mina todos</h2>
+
+    <input id="todo-title" placeholder="Titel">
+    <input id="todo-desc" placeholder="Beskrivning">
+    <button id="create-todo-btn">Lägg till</button>
+
+    <ul id="todos"></ul>
+</section>
+
+<!-- ==================== EXTERN JAVASCRIPT ==================== -->
+<script src="/js/user.js"></script>
+
+</body>
+</html>
